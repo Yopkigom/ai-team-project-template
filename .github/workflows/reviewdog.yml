@@ -146,6 +146,8 @@ jobs:
       - uses: actions/checkout@v7
 
       # frontend-ci.yml과 같은 규약: apps/frontend 스캐폴딩 전에는 모든 스텝이 건너뛰어집니다.
+      # ⚠️ 스캐폴딩이 끝나면 frontend-ci.yml과 **함께** 이 조건들을 지우세요. 그대로 두면
+      #    package-lock.json이 사라진 뒤에도 잡이 조용히 초록으로 통과합니다.
       - name: Skip notice (스캐폴딩 전)
         if: hashFiles('apps/frontend/package.json') == ''
         run: echo "apps/frontend/package.json이 아직 없습니다 - 프론트엔드 스캐폴딩 전이므로 건너뜁니다."
