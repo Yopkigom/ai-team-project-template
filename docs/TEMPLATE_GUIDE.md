@@ -88,6 +88,8 @@ bash scripts/setup-github.sh <owner>/<repo> --solo   # 1인: 승인 요구 제�
   통과합니다. 버전 상향은 "린트 설정 변경"으로 취급해 세 파일을 같은 PR에서 올리세요.
 - **gitleaks는 훅 + CI 두 개가 한 쌍.** 훅의 entry가 `--staged` 고정이라 `pre-commit run --all-files`는
   아무것도 검사하지 않습니다. CI의 전체 트리 스캔 스텝을 지우면 훅 미설치자의 키를 막을 수단이 없습니다.
+  단 **버전 핀은 `.pre-commit-config.yaml`의 rev 한 곳**입니다 — CI가 그 값을 읽어 씁니다.
+  워크플로에 버전을 다시 적지 마세요(ruff에서 실제로 생겼던 드리프트를 여기서는 구조적으로 없앴습니다).
 - **mypy·pytest는 앱 디렉토리를 cwd로** 실행해야 설정을 집습니다. 루트에서 `pytest apps/backend`로
   돌리면 testpaths·마커가 적용되지 않습니다.
 - **`from src.xxx` import 금지.** src 레이아웃에서 `src.` 접두어는 설치 환경에서 깨지는데 린트가
